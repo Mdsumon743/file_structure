@@ -1,4 +1,5 @@
 import 'package:file_structure/feuture/auth/controller/login_controller.dart';
+import 'package:file_structure/feuture/auth/screen/signup_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sizer/flutter_sizer.dart';
 import 'package:get/get.dart';
@@ -38,7 +39,10 @@ class LoginScreen extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  SizedBox(width: 40.w, child: _buildButton('Create Account')),
+                  GestureDetector(onTap:  () {
+                    print('pressed');
+                    Get.to(() => SignupScreen());
+                  }, child: SizedBox(width: 40.w, child: _buildButton('Create Account'))),
                    SizedBox(width: 3.w,),
                   SizedBox(width: 40.w, child: _buildButton('Sign in'))
                 ],
@@ -105,8 +109,7 @@ class LoginScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
       ),
       onPressed: () {
-        // Get.snackbar("Button Clicked", text,
-        //     snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.white);
+        Get.to(() => SignupScreen());
       },
       child: Text(
         text,
